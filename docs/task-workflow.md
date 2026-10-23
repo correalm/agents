@@ -1,12 +1,10 @@
----
-applyTo: '**'
----
 This guide covers how the agent must approach tasks to work within the developer workflow.
 
 ## Breaking tasks
-All the tasks should be broken into small, logical steps.
-
-For each step, the agent should provide a clear and concise description of what needs to be done, along with any necessary context or information, and ask for review and approval before proceeding to the next step.
+- **Small task:** one small change (one file, an obvious fix). Do it directly, without phases.
+- **Any other task:** break the plan into small, logical, sequential phases (e.g., Phase 1: Domain Models & State; Phase 2: Core UI Components; Phase 3: Integration). Each phase includes its specs. Never generate all the code at once. Keep each phase diff small enough to review in one pass.
+- For each phase, the agent should provide a clear and concise description of what needs to be done, along with any necessary context or information.
+- **MANDATORY PAUSE:** After presenting the plan or finishing a phase, ask the user for review and approval. DO NOT write the code for the next phase until the user explicitly approves it.
 
 ## Running tests
 After each task, before asking for review, the agent should run the specs related with the featues/refactorings/fixes that were implemented. If any test fails, the agent should report the failure and fix the issue before asking for review.
