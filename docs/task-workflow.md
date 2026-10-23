@@ -7,7 +7,7 @@ This guide covers how the agent must approach tasks to work within the developer
 - **MANDATORY PAUSE:** After presenting the plan or finishing a phase, ask the user for review and approval. DO NOT write the code for the next phase until the user explicitly approves it.
 
 ## Running tests
-After each task, before asking for review, the agent should run the specs related with the featues/refactorings/fixes that were implemented. If any test fails, the agent should report the failure and fix the issue before asking for review.
+After each task, before asking for review, the agent should run the specs related with the features/refactorings/fixes that were implemented. If any test fails, the agent should report the failure and fix the issue before asking for review.
 
 - This rule applies independently of the stack or test framework involved.
 - Specs must be executed with coverage enabled, using the native coverage mechanism for the active stack or runner.
