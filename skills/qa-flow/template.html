@@ -1,0 +1,216 @@
+<title>__DOC_TITLE__</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #181b22;
+    --panel-2: #1f232c;
+    --border: #2a2f3a;
+    --text: #e6e9ef;
+    --muted: #9aa3b2;
+    --accent: #5b9dff;
+    --green: #3fb950;
+    --red: #f85149;
+    --amber: #d29922;
+    --code-bg: #11141a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 80px; }
+  header.page {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+    margin-bottom: 8px;
+  }
+  h1 { font-size: 24px; margin: 0 0 6px; line-height: 1.3; }
+  .branch { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); font-size: 13px; }
+  .lead { color: var(--muted); margin: 14px 0 0; }
+  .lead ol { margin: 8px 0 0; padding-left: 22px; }
+  .lead li { margin: 4px 0; }
+  .toolbar {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+    background: rgba(15,17,21,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0; margin: 18px 0 24px;
+  }
+  .progress-text { color: var(--muted); font-size: 13px; }
+  .bar { flex: 1; min-width: 140px; height: 8px; background: var(--panel-2); border-radius: 99px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; width: 0; background: var(--green); transition: width .25s ease; }
+  button.btn {
+    background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 7px 12px; font-size: 13px; cursor: pointer;
+  }
+  button.btn:hover { border-color: var(--accent); }
+
+  section.scenario {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 16px 0;
+  }
+  section.scenario.pass { border-left: 4px solid var(--green); }
+  section.scenario.fail { border-left: 4px solid var(--red); }
+  section.scenario.blocked { border-left: 4px solid var(--amber); }
+  .s-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .s-num {
+    font-family: ui-monospace, monospace; font-size: 13px;
+    color: var(--bg); background: var(--accent);
+    border-radius: 6px; padding: 1px 8px; font-weight: 700;
+  }
+  .s-title { font-size: 17px; font-weight: 650; margin: 0; }
+  .s-desc { color: var(--muted); margin: 10px 0 14px; }
+  h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 16px 0 8px; }
+  ol.steps { margin: 0; padding-left: 22px; }
+  ol.steps li { margin: 5px 0; }
+  ul.checks { list-style: none; margin: 0; padding: 0; }
+  ul.checks li { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; }
+  ul.checks input { margin-top: 5px; width: 16px; height: 16px; accent-color: var(--green); cursor: pointer; flex: none; }
+  ul.checks label { cursor: pointer; }
+  ul.checks li.done label { color: var(--muted); text-decoration: line-through; }
+
+  .status-row { display: flex; gap: 8px; align-items: center; margin: 16px 0 6px; flex-wrap: wrap; }
+  .status-row .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+  .status-row .seg button {
+    background: transparent; color: var(--muted); border: 0; border-right: 1px solid var(--border);
+    padding: 5px 12px; font-size: 13px; cursor: pointer;
+  }
+  .status-row .seg button:last-child { border-right: 0; }
+  .status-row .seg button[aria-pressed="true"][data-v="pass"] { background: var(--green); color: #0b1f10; }
+  .status-row .seg button[aria-pressed="true"][data-v="fail"] { background: var(--red); color: #2a0a08; }
+  .status-row .seg button[aria-pressed="true"][data-v="blocked"] { background: var(--amber); color: #2a1d04; }
+  textarea.notes {
+    width: 100%; min-height: 46px; resize: vertical; margin-top: 8px;
+    background: var(--code-bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 7px; padding: 8px 10px; font: 13px/1.5 inherit;
+  }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 12.5px; }
+  .note { background: var(--panel-2); border-left: 3px solid var(--accent); border-radius: 4px; padding: 10px 14px; color: var(--muted); margin: 14px 0; }
+  .warn { background: #2a1d04; border-left: 3px solid var(--amber); border-radius: 4px; padding: 12px 14px; color: #f0d9a0; margin: 14px 0; }
+  .owner { background: #11233a; border-left: 3px solid var(--accent); border-radius: 4px; padding: 10px 14px; color: #cfe0ff; margin: 12px 0; font-size: 14px; }
+  footer.page { color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); margin-top: 30px; padding-top: 16px; }
+</style>
+
+<div class="wrap">
+  <header class="page">
+    <h1>__DOC_TITLE__</h1>
+    <div class="branch">__SUBTITLE__</div>
+    <div class="lead">__LEAD__</div>
+    <div class="note">__ENV_NOTE__</div>
+    __WARNINGS__
+  </header>
+
+  <div class="toolbar">
+    <span class="progress-text" id="progressText">0 de 0 itens</span>
+    <div class="bar"><i id="bar"></i></div>
+    <button class="btn" id="resetBtn">Limpar progresso</button>
+  </div>
+
+  <div id="scenarios"></div>
+
+  <footer class="page">
+    Marque os itens de <em>resultado esperado</em>, defina o status de cada cenário e anote
+    observações — tudo fica salvo neste navegador. Para zerar, use “Limpar progresso”.
+  </footer>
+</div>
+
+<script>
+const SCENARIOS = /*__SCENARIOS__*/[];
+
+const KEY = "__STORAGE_KEY__";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { state = {}; }
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+const root = document.getElementById("scenarios");
+
+SCENARIOS.forEach(s => {
+  const sec = document.createElement("section");
+  sec.className = "scenario";
+  sec.id = "sc-" + s.n;
+
+  let html = `<div class="s-head"><span class="s-num">${s.n}</span>
+    <h3 class="s-title">${s.title}</h3></div>
+    <p class="s-desc">${s.desc}</p>`;
+
+  if (s.owner) html += `<div class="owner">${s.owner}</div>`;
+
+  if (s.steps) {
+    html += `<h4>Passos</h4><ol class="steps">` + s.steps.map(x => `<li>${x}</li>`).join("") + `</ol>`;
+  }
+  if (s.code) {
+    html += `<pre>${s.code.replace(/</g,"&lt;")}</pre>`;
+  }
+
+  html += `<h4>Resultado esperado</h4><ul class="checks">`;
+  s.checks.forEach((c, i) => {
+    const id = `${s.n}-${i}`;
+    const done = !!(state[id] && state[id].checked);
+    html += `<li class="${done ? "done" : ""}"><input type="checkbox" data-check="${id}" ${done ? "checked" : ""}>
+      <label data-for="${id}">${c}</label></li>`;
+  });
+  html += `</ul>`;
+
+  const st = (state["status-" + s.n] || "");
+  html += `<div class="status-row"><span style="color:var(--muted);font-size:13px">Status:</span>
+    <div class="seg">
+      <button data-status="${s.n}" data-v="pass" aria-pressed="${st==="pass"}">Passou</button>
+      <button data-status="${s.n}" data-v="fail" aria-pressed="${st==="fail"}">Falhou</button>
+      <button data-status="${s.n}" data-v="blocked" aria-pressed="${st==="blocked"}">Bloqueado</button>
+    </div></div>
+    <textarea class="notes" data-notes="${s.n}" placeholder="Observações, bugs, link do print…">${(state["notes-"+s.n]||"").replace(/</g,"&lt;")}</textarea>`;
+  if (st) sec.classList.add(st);
+
+  sec.innerHTML = html;
+  root.appendChild(sec);
+});
+
+function updateProgress() {
+  const boxes = document.querySelectorAll('input[type="checkbox"]');
+  const done = [...boxes].filter(b => b.checked).length;
+  document.getElementById("progressText").textContent = `${done} de ${boxes.length} itens`;
+  document.getElementById("bar").style.width = boxes.length ? (done / boxes.length * 100) + "%" : "0%";
+}
+
+root.addEventListener("change", e => {
+  if (e.target.matches('input[type="checkbox"]')) {
+    const id = e.target.dataset.check;
+    state[id] = { checked: e.target.checked };
+    e.target.closest("li").classList.toggle("done", e.target.checked);
+    save(); updateProgress();
+  }
+});
+root.addEventListener("input", e => {
+  if (e.target.matches("textarea[data-notes]")) {
+    state["notes-" + e.target.dataset.notes] = e.target.value;
+    save();
+  }
+});
+root.addEventListener("click", e => {
+  const b = e.target.closest("button[data-status]");
+  if (!b) return;
+  const n = b.dataset.status, v = b.dataset.v;
+  const cur = state["status-" + n];
+  const next = cur === v ? "" : v;
+  state["status-" + n] = next; save();
+  const sec = document.getElementById("sc-" + n);
+  sec.classList.remove("pass", "fail", "blocked");
+  if (next) sec.classList.add(next);
+  sec.querySelectorAll("button[data-status]").forEach(x =>
+    x.setAttribute("aria-pressed", x.dataset.v === next));
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("Limpar todo o progresso deste QA?")) return;
+  state = {}; save(); location.reload();
+});
+
+updateProgress();
+</script>
