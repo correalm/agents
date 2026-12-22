@@ -96,8 +96,8 @@ Scenario object shape (JS):
    impose a directory.
 2. Write the HTML to that path (suggest a name like `<SLUG>_QA.html`).
 3. The HTML file **is the deliverable**. By default, also **publish it as an artifact**
-   (favicon `🧪`) so the user gets a shareable link. Artifacts are created **private**;
+   (icon: `checklist`) so the user gets a shareable link. Artifacts are created **private**;
    after publishing, tell the user to open the artifact and set it to **Public** in the
    claude.ai UI if they want to share it (a skill cannot set visibility programmatically).
-4. For re-edits, reuse the same file (and, if published, the same `file_path` to keep the
-   URL).
+4. For re-edits, reuse the same file (and, if published, republish to the same artifact to
+   keep the URL).

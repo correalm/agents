@@ -50,11 +50,7 @@ After approval, apply all changes across every affected file.
 
 ### 2d. Run specs
 
-Identify the relevant Jest project(s) for the changed files and run only those:
-
-```bash
-npm test -- --selectProjects <project> --testPathPattern "<pattern>" --no-coverage
-```
+Run only the specs related to the changed files, with the repository's own test command and with coverage enabled.
 
 - If tests fail, diagnose and fix before moving on. Do not retry the same failing command blindly.
 - If tests pass, proceed to commit.
@@ -67,9 +63,7 @@ Stage only the files changed for this comment and commit with a descriptive mess
 git add <files>
 git commit -m "refac: <short description>
 
-<optional body>
-
-Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>"
+<optional body>"
 ```
 
 Then move to the next comment.
@@ -81,6 +75,5 @@ Then move to the next comment.
 - **Never batch multiple comments into one step** — one comment = one approval cycle = one commit.
 - Suggestions (non-blocking comments) must still be shown and approved before acting on them.
 - If a comment requires changes to callers or tests, include them in the same approval cycle and commit.
-- Identify the correct Jest project by checking `jest.config.json` projects and the relevant screen/hook directory.
 - All commit messages use `refac:` prefix and follow the existing style in `git log`.
 - After all comments are addressed, remind the user to push if they haven't yet.
