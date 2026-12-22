@@ -6,7 +6,8 @@ description: Reclaim disk space from dev caches (Gradle, Xcode, Android SDK, sim
 # Free Disk
 
 Report first, delete after approval. Every item below regenerates — but the user
-decides which ones go.
+decides which ones go. Measure sections 2 and 3, present one list with sizes, and ask
+once for the full list. Delete only what the user approves.
 
 ## 1. Measure
 
@@ -19,9 +20,9 @@ du -sh ~/.gradle/caches ~/Library/Caches ~/Library/Developer/Xcode/DerivedData \
 
 Then break down whatever is large: `du -sh <dir>/* | sort -rh | head`.
 
-## 2. Delete without asking
+## 2. Recommend to delete
 
-Pure build output and browser/package caches. Nothing here is a decision:
+Pure build output and browser/package caches. Safe to delete after approval:
 
 ```bash
 rm -rf ~/Library/Developer/Xcode/DerivedData/*
@@ -33,10 +34,9 @@ npm cache clean --force
 If Gradle daemons held stale locks during the failed build, stop them:
 `cd <project>/android && ./gradlew --stop`.
 
-## 3. Report, then delete on approval
+## 3. Let the user choose
 
-These depend on how the user works. Measure them, present sizes, and ask before
-deleting.
+These depend on how the user works. Say in the list what each one affects.
 
 **Android NDK / build-tools** — keep only what the project builds with. Resolve
 the required versions before deleting anything:
