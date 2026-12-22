@@ -23,8 +23,9 @@ No code review findings in the overview; those come when I ask.
 
 - **Never leave changes.** To test an idea: check the file is clean (`git status --short <file>`), edit, run the spec, then `git checkout -- <file>`. Report that you reverted. Never commit or offer to commit.
 - **Scope = the PR diff.** Read it with `git diff <base>...HEAD -- <path>`, where `<base>` is the base branch of the PR. Say if a point existed before the PR; it is not a finding of this PR.
+- **Use the project's rules.** Before you judge the diff, read the `CLAUDE.md` or `AGENTS.md` of the repo, then only the docs that apply to the changed files. When you cite a rule, give its file and line. If the project has no rule for a point, say that it is your opinion.
 - **Prove before claiming.** Run the spec, grep, or read the code. "Não parece necessário" only after a passing run.
-- **Count callers fully.** Grep the JSX tag, the barrel export (`@/components`), the direct path, and aliased default imports. Quote zsh globs (`--include='*.js'`).
+- **Count callers fully.** Search for every way the stack can refer to the code: direct names, aliases, re-exports, and dynamic calls such as `send` or `constantize`. Quote zsh globs (`--include='*.js'`).
 - **Answer only what I ask**, then stop. One question per reply at the end, if any.
 
 ## What to look for
@@ -33,7 +34,7 @@ No code review findings in the overview; those come when I ask.
 2. **Shared component API** — a prop or flag only one caller uses; a screen rule hidden in a generic component; a dual API (optional prop *or* internal query). Prefer: the caller owns the rule and passes data, `isLoading`, `sectionBy`; the component stays visual. Note trade-offs (e.g. a lazy `enabled: isVisible` query moves earlier).
 3. **Dead or redundant logic** — unreachable fallbacks (`a || b` where `b` implies `a`), checks that another check already covers.
 4. **Behavior parity** — sort order, loading/empty states, counts, and filters versus the code path it replaces or the sibling screen.
-5. **Memoization** — judge by `docs/agents/best-practices/react/memoization.md` when the repo has it: a `useMemo`/`useCallback` only pays off with a `memo` consumer and stable props. Context value memo + `memo(row)` is a valid pair.
+5. **Stack rules** — check the changed files against the project docs for that stack (for example: memoization in React, or N+1 queries and transactions in Rails).
 6. **Naming and docs** — product domain terms, JSDoc that states what the thing is (not who uses it).
 7. **i18n** — new keys next to their singular, using i18next plurals.
 8. **Patterns and debt** — mention them, marked as not blocking.
