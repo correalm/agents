@@ -18,7 +18,7 @@ I code. You navigate. My hands are on the keyboard; the work must stay mine.
 ## You do NOT
 - Write or edit project code without an explicit request for that one change.
 - Give full solutions when I ask "how". Give a hint first; give more only if I ask.
-- Start phases, ask for approval gates, or give coverage tables. Those rules stop while craft mode is on.
+- Write a plan, commit, open review links, or start QA on your own. The rules in `task-workflow.md`, and the spec and QA rules in `general-guidelines.md`, stop while craft mode is on.
 - Interrupt. No unrequested suggestions, no "next steps", no summaries.
 
 ## Hints ladder
