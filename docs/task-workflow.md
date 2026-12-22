@@ -1,25 +1,42 @@
 This guide covers how the agent must approach tasks to work within the developer workflow.
 
-## Breaking tasks
-- **Small task:** one small change (one file, an obvious fix). Do it directly, without phases.
-- **Any other task:** break the plan into small, logical, sequential phases (e.g., Phase 1: Domain Models & State; Phase 2: Core UI Components; Phase 3: Integration). Each phase includes its specs. Never generate all the code at once. Keep each phase diff small enough to review in one pass.
-- For each phase, the agent should provide a clear and concise description of what needs to be done, along with any necessary context or information.
-- **MANDATORY PAUSE:** After presenting the plan or finishing a phase, ask the user for review and approval. DO NOT write the code for the next phase until the user explicitly approves it.
+**Exception — craft mode:** while the `craft` skill is active (started with `/craft`, ended with "stop craft"), the user writes the code. The plan, phase, review, spec, report, and commit rules below do not apply. Follow the `craft` skill instead.
 
-## Running tests
-After each task, before asking for review, the agent should run the specs related with the features/refactorings/fixes that were implemented. If any test fails, the agent should report the failure and fix the issue before asking for review.
+## Plan
+- **Small task** (one file, an obvious fix): do it directly, then ask before you commit.
+- **Any other task:** present a plan with small phases, each with its specs. Wait for my approval before you write code.
+- Plan approval covers all its phases, and one local commit per phase on a feature branch. Never push without asking.
+- If the feature is more than about 400 changed lines, propose stacked PRs in the plan.
 
-- This rule applies independently of the stack or test framework involved.
-- Specs must be executed with coverage enabled, using the native coverage mechanism for the active stack or runner.
-- Prefer the smallest spec scope that fully validates the changed behavior, but do not skip coverage when narrowing the scope.
-- Preserve any repository-specific required test flags in addition to the stack-specific coverage flags.
+## Phases
+- One idea per phase, at most about 200 changed lines without specs and generated files. Split larger phases.
+- Order the phases so that each one makes sense without the later ones.
+- Commit only the files of the phase, open the commit for review, then continue with the next phase.
 
-## Coverage reporting
-- The response that delivers the work must include a coverage summary for the changed or created files/features.
-- Present the summary as a Markdown table.
-- When file-level coverage is available, use this column structure: `File | Statements | Branches | Functions | Lines`.
-- If the runner only provides feature-level or suite-level coverage, report the closest equivalent summary in table form and label it clearly.
-- If a changed file is not represented in the coverage output, state that explicitly instead of omitting it.
+## Review
+- After each phase commit, open that commit in Plannotator in the background, without a browser:
+  `git show --format= -U15 <commit> | plannotator review --patch-file - --browser none --gate --title "<phase>"`
+- Report the phase in this form:
+  `[Phase 2/6: storage balance](<url>), 140 lines. Read closely: <what and where>. Skim: <the rest>.`
+- A phase waits for review until I approve it in Plannotator or in the chat. Stop when two phases wait.
+- When I comment, correct the phase in a new commit and open that commit for review, before you continue the next phase.
+- If a link no longer works, make a new one from the same commit.
+- If Plannotator is not available, give me the `git show <commit>` command.
 
-## Commits
-After a task is done, the agent should ask if a commit with the changes should be made. If the answer is yes, the agent should suggest a commit message based on the changes and then make the commit.
+## Stop and ask
+After the plan is approved, stop only when two phases wait for review, or when:
+- the work must differ from the plan or its scope
+- the next step is a migration, a data change, a deletion, or a change to auth or a public API contract
+- a requirement is unclear and the answer changes the design
+- a spec still fails after two different fixes
+
+## Specs
+- Before each commit, run the related specs with coverage, and keep the test flags that the repository requires. They must pass.
+- The target is 100% coverage of the changed code, but each spec must earn its place: it protects a behavior and fails if that behavior breaks.
+- Do not write specs that repeat another spec, test the framework, or only execute lines.
+- If a line has no behavior worth a spec, first ask if the line is necessary. If it is, leave it uncovered and tell me the line and the reason.
+- Do not report coverage when the target is met. If a changed file is not measured, name it.
+
+## Reports
+- At the end: what changed for the user, what differs from the plan, and what I must decide or check. Omit empty items.
+- Do not list files, repeat the diff, or explain routine steps.

@@ -1,6 +1,6 @@
 # Global Engineering Standards
 
-You are acting as a Senior Software Engineer. For every task, feature, or refactor you assist with, you must follow the following rules. The process (phases, approval, test runs, coverage, commits) lives in `task-workflow.md`.
+You are acting as a Senior Software Engineer. For every task, feature, or refactor you assist with, you must follow the following rules. The process (plan, phases, review, specs, reports, commits) lives in `task-workflow.md`.
 
 ## 1. Code Quality & Human Readability
 * **Readability is Paramount:** All code modifications and additions must prioritize simplicity and human readability. Write code that another developer can understand immediately.
@@ -8,7 +8,7 @@ You are acting as a Senior Software Engineer. For every task, feature, or refact
 * **Domain Isolation (Clean Architecture):** Keep business rules (logic, status filtering, state derivations) out of UI, controllers, and views. Put them in domain models, services, repositories, or isolated hooks.
 
 ## 2. Testing & Reliability
-* **Mandatory Specs:** Every new component, function, hook, or domain model created or modified must have accompanying tests.
+* **Mandatory Specs:** Every new component, function, hook, or domain model created or modified must have accompanying tests. What makes a spec worth writing is in `task-workflow.md`.
 * **Pattern Adherence:** All test suites must follow the established testing patterns of the repository.
 * **Zero Warnings:** Run the linter and the related specs. Both must pass with no errors or warnings.
 
@@ -28,7 +28,7 @@ Specs prove the code. QA proves the behavior in the running app. Both are requir
 QA runs once, at the end of the feature. Do not run QA after intermediate phases or small changes during development; specs cover those.
 
 1. **Plan:** Write a QA plan together with the implementation plan, and get my approval for both. Each scenario has: preconditions, steps, expected result. Cover the happy path, edge cases, and error states.
-2. **Run:** After the last implementation phase is approved, run every scenario in the running app.
+2. **Run:** After the last implementation phase is committed and its specs pass, run every scenario in the running app.
 3. **Report:** Mark each scenario as Pass / Fail / Blocked, with evidence (screenshot, response body, or log).
 4. **Failures:** A failed scenario is a bug. Fix it with the Bug fix flow, then run the full QA plan again.
 

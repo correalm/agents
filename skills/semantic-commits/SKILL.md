@@ -8,6 +8,8 @@ argument-hint: (no arguments)
 
 Split all uncommitted changes into a series of focused, semantically meaningful commits.
 
+**Exception:** phase commits of an approved plan (`task-workflow.md`) do not use this skill. The plan approval covers them.
+
 ## Step 1 — Inspect the working tree
 
 Run:
